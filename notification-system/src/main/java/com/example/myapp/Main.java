@@ -1,17 +1,29 @@
 package com.example.myapp;
 
+import com.example.myapp.service.*;
+import com.example.myapp.service.sender.DefaultNotificationSenderFactory;
+import com.example.myapp.service.sender.NotificationSenderFactory;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        NotificationSenderFactory notificationSenderFactory = new DefaultNotificationSenderFactory();
+        NotificationDispatcher notificationDispatcher = new NotificationDispatcher(notificationSenderFactory);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        String phone = "12345";
+        String message = "Hello World!";
+        Notification notification = new SMS(phone, message);
+        notificationDispatcher.dispatch(notification);
+
+        String device = "iphone";
+        String title = "test push";
+        Notification notification2 = new Push(device, title, message);
+        notificationDispatcher.dispatch(notification2);
+
+        String sender = "abc@gmail.com";
+        String subject = "test subject";
+        Notification notification3 = new Email(sender, message, subject);
+        notificationDispatcher.dispatch(notification3);
     }
 }
